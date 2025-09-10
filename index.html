@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Idento — Web Solutions & Digital Marketing</title>
+  <meta name="description" content="Idento — Web development, digital marketing and SEO. Modern, responsive sites that convert." />
+  <style>
+    /* --------- Reset & base --------- */
+    :root{
+      --accent:#00c896; /* primary accent */
+      --bg:#0b1220; --card:#0f1724; --muted:#9aa4b2; --glass:rgba(255,255,255,0.06);
+      --toast-success:rgba(0,200,150,0.92);
+      --toast-error:rgba(235,70,80,0.92);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:#e6eef8;background:linear-gradient(180deg,#071021 0%,#071421 100%);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:1.25rem}
+
+    /* --------- Header & Nav --------- */
+    header{position:sticky;top:0;z-index:1200;background:linear-gradient(90deg,rgba(6,10,16,0.6),rgba(6,10,16,0.45));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1.25rem}
+    .brand{display:flex;gap:.6rem;align-items:center}
+    .logo{font-weight:800;font-size:1.15rem}
+    .logo span{color:var(--accent)}
+    nav ul{display:flex;gap:1.1rem;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{color:#dbeafe;padding:.45rem .35rem;border-radius:6px;text-decoration:none}
+    nav a:hover{color:var(--accent)}
+    nav a.active{border-bottom:3px solid var(--accent);color:var(--accent)}
+
+    /* hamburger */
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+    .hamburger span{width:22px;height:3px;background:#e6eef8;border-radius:3px;display:block;transition:all .25s}
+
+    /* mobile drawer */
+    .mobile-menu{position:fixed;top:0;right:-100%;width:78%;max-width:360px;height:100%;background:linear-gradient(180deg,#061018,#0b1220);box-shadow:-20px 0 60px rgba(2,6,23,0.7);padding:2rem;display:flex;flex-direction:column;gap:1rem;transition:right .36s cubic-bezier(.2,.9,.2,1);z-index:1300}
+    .mobile-menu.open{right:0}
+    .mobile-menu a{color:#dbeafe;font-size:1.05rem;text-decoration:none}
+
+    /* --------- Hero (animated gradient) --------- */
+    #home{height:100vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+
+    /* animated gradient layer */
+    #home::before{content:'';position:absolute;inset:0;z-index:0;filter:blur(30px) brightness(.95);background:linear-gradient(120deg,#00c896,#6c63ff,#3b82f6,#ff6bcb);background-size:200% 200%;animation:gradMove 12s linear infinite}
+    @keyframes gradMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+    /* reduce motion support */
+    @media (prefers-reduced-motion:reduce){#home::before{animation:none}}
+
+    .hero-inner{position:relative;z-index:2;max-width:920px;padding:2rem;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(2,6,23,0.6)}
+    .hero-inner h1{font-size:clamp(1.8rem,4vw,3.2rem);margin:0 0 .6rem;color:#fff;text-shadow:0 6px 30px rgba(3,7,18,0.6)}
+    .hero-inner p{color:rgba(230,238,248,0.85);margin:0 0 1rem}
+
+    /* glass button */
+    .btn-glass{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));color:#fff;font-weight:700;box-shadow:0 8px 30px rgba(108,99,255,0.08);cursor:pointer;transform:translateZ(0)}
+    .btn-glass:hover{box-shadow:0 14px 50px rgba(108,99,255,0.12);border-color:rgba(255,255,255,0.14)}
+    .btn-glass:focus{outline:none}
+
+    /* floating animation -> gentler on mobile */
+    .float{animation:floatUp 4s ease-in-out infinite}
+    @keyframes floatUp{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    @media(max-width:720px){.float{animation:floatUp 3s ease-in-out infinite}}
+
+    /* --------- Sections style --------- */
+    section{padding:3.25rem 1.25rem}
+    .section-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:1.1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 8px 30px rgba(2,6,23,0.55)}
+    h2{color:var(--accent);margin-top:0}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+
+    /* portfolio tiles */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .tile{border-radius:10px;overflow:hidden}
+    .tile img{width:100%;height:160px;object-fit:cover;display:block}
+
+    /* about/team */
+    .two{display:grid;grid-template-columns:1fr 360px;gap:1.5rem}
+    .team{display:flex;flex-direction:column;gap:.75rem}
+    .member{display:flex;gap:.75rem;align-items:center;padding:.55rem;border-radius:10px;background:rgba(255,255,255,0.02)}
+    .avatar{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa)}
+
+    /* Contact form */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:900px}
+    input,textarea{padding:.85rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{grid-column:1 / -1}
+    .send{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.1rem;border-radius:10px;background:var(--accent);border:none;color:#051014;font-weight:700;cursor:pointer}
+    .spinner{border:3px solid rgba(255,255,255,0.22);border-top:3px solid rgba(255,255,255,0.9);border-radius:50%;width:16px;height:16px;display:none}
+
+    /* --------- Toasts (stackable) --------- */
+    #toastContainer{position:fixed;top:20px;right:20px;display:flex;flex-direction:column;gap:.6rem;z-index:2000}
+    .toast{min-width:240px;padding:.9rem 1rem;border-radius:12px;display:flex;align-items:center;gap:.6rem;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.06);transform:translateX(120%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .45s}
+    .toast.show{transform:translateX(0);opacity:1}
+    .toast .icon{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;font-size:16px}
+    .toast.success{background:linear-gradient(180deg,var(--toast-success),rgba(0,200,150,0.85));border-left:4px solid #00c896}
+    .toast.success .icon{background:rgba(255,255,255,0.12)}
+    .toast.error{background:linear-gradient(180deg,var(--toast-error),rgba(235,70,80,0.85));border-left:4px solid #ff2d55}
+    .toast button{margin-left:auto;background:none;border:none;color:inherit;cursor:pointer}
+
+    /* --------- Animations on scroll (initial states) --------- */
+    .animate-on-scroll{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+    .animate-on-scroll.in-view{opacity:1;transform:none}
+
+    /* Responsive tweaks */
+    @media (max-width:900px){
+      .two{grid-template-columns:1fr}
+      nav ul{display:none}
+      .hamburger{display:flex}
+      form{grid-template-columns:1fr}
+      .hero-inner{padding:1.25rem}
+    }
+
+    @media (max-width:480px){
+      #home::before{filter:blur(18px)}
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav container">
+      <div class="brand"><div class="logo">Idento<span></span></div></div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-inner animate-on-scroll" data-delay="0">
+      <div style="max-width:920px;margin:0 auto;text-align:center">
+        <div class="kicker" style="margin-bottom:.8rem">Trusted • Affordable • Fast</div>
+        <h1>We build smart web solutions</h1>
+        <p class="muted">Beautiful, responsive websites & growth-driven digital marketing that help your business stand out.</p>
+        <div style="margin-top:1rem">
+          <button class="btn-glass float" id="getStarted">Get Started</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <h2 class="animate-on-scroll" data-delay="50">Services</h2>
+      <p class="muted animate-on-scroll" data-delay="100">End-to-end web development, marketing and SEO to grow your business.</p>
+      <div class="cards" style="margin-top:1rem">
+        <div class="card section-card animate-on-scroll" data-delay="150">
+          <h3>Web Development</h3>
+          <p class="muted">Modern, fast, and accessible websites — React, Next.js, headless CMS and more.</p>
+        </div>
+        <div class="card section-card animate-on-scroll" data-delay="200">
+          <h3>Digital Marketing</h3>
+          <p class="muted">Paid ads, social media, content and growth strategies that convert.</p>
+        </div>
+        <div class="card section-card animate-on-scroll" data-delay="250">
+          <h3>SEO & Growth</h3>
+          <p class="muted">Technical SEO, content strategy and analytics to improve visibility and traffic.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="animate-on-scroll" data-delay="50">Portfolio</h2>
+      <p class="muted animate-on-scroll" data-delay="80">Selected projects — web apps, e-commerce, and marketing campaigns.</p>
+      <div class="grid" style="margin-top:1rem">
+        <div class="tile section-card animate-on-scroll" data-delay="120"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=60&auto=format&fit=crop" alt="proj"><div class="meta muted">E‑commerce storefront</div></div>
+        <div class="tile section-card animate-on-scroll" data-delay="160"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=60&auto=format&fit=crop" alt="proj"><div class="meta muted">SaaS landing</div></div>
+        <div class="tile section-card animate-on-scroll" data-delay="200"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=60&auto=format&fit=crop" alt="proj"><div class="meta muted">Portfolio site</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container two">
+      <div>
+        <h2 class="animate-on-scroll" data-delay="50">About Idento</h2>
+        <p class="muted animate-on-scroll" data-delay="80">Small team — big results. We focus on clarity, speed, and measurable outcomes.</p>
+        <ul class="muted animate-on-scroll" data-delay="120">
+          <li>Discovery → Design → Build → Launch → Grow</li>
+          <li>Transparent pricing & clear deliverables</li>
+          <li>Ongoing support and monitoring</li>
+        </ul>
+      </div>
+      <aside class="team">
+        <div class="member animate-on-scroll" data-delay="140"><div class="avatar"></div><div><strong>Ayush</strong><div class="muted">Founder & Developer</div></div></div>
+        <div class="member animate-on-scroll" data-delay="160"><div class="avatar"></div><div><strong>x<strong><div class="muted">Marketing</div></div></div>
+        <div class="member animate-on-scroll" data-delay="180"><div class="avatar"></div><div><strong>y<strong><div class="muted">Designer</div></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="animate-on-scroll" data-delay="50">Contact Us</h2>
+      <p class="muted animate-on-scroll" data-delay="80">Tell us about your project and we’ll reply within 1 business day.</p>
+
+      <form id="contactForm" action="https://formspree.io/f/mkgvyvnw" method="POST" class="animate-on-scroll" data-delay="120">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Email address" required />
+        </div>
+        <textarea name="message" rows="6" placeholder="Tell us about your project..." required></textarea>
+        <div style="margin-top:.5rem;display:flex;gap:1rem;align-items:center">
+          <button type="submit" class="send"><span class="spinner" id="spinner"></span><span id="btnText">Send Message</span></button>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+  <footer style="padding:2rem 1.25rem;color:var(--muted);border-top:1px solid rgba(255,255,255,0.03)">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <div><strong></strong><div style="font-size:.9rem;color:var(--muted)">© <span id="year"></span> — All rights reserved</div></div>
+      <div style="color:var(--muted)">Privacy · Terms</div>
+    </div>
+  </footer>
+
+  <!-- Toast stack -->
+  <div id="toastContainer"></div>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', ()=> mobileMenu.classList.toggle('open'));
+    document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click', ()=> mobileMenu.classList.remove('open')));
+
+    // Smooth scroll & active link highlighting
+    function smoothTo(hash){
+      const el = document.querySelector(hash);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth'});
+    }
+    document.querySelectorAll('nav ul li a').forEach(a=>{
+      a.addEventListener('click', e=>{e.preventDefault();document.querySelectorAll('nav ul li a').forEach(x=>x.classList.remove('active'));a.classList.add('active');smoothTo(a.getAttribute('href'))});
+    });
+    document.querySelectorAll('.mobile-menu a').forEach(a=>{a.addEventListener('click', e=>{e.preventDefault();smoothTo(a.getAttribute('href'))});});
+
+    // Contact form with spinner and Formspree
+    const form = document.getElementById('contactForm');
+    const spinner = document.getElementById('spinner');
+    const btnText = document.getElementById('btnText');
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      const data = new FormData(form);
+      spinner.style.display = 'inline-block';
+      btnText.textContent = 'Sending...';
+      form.querySelector('button').disabled = true;
+      try{
+        const res = await fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}});
+        if(res.ok){createToast('Message sent successfully!','success');form.reset();}else{createToast('Oops! Something went wrong.','error');}
+      }catch(err){createToast('Network error. Try again later.','error');}
+      spinner.style.display='none';btnText.textContent='Send Message';form.querySelector('button').disabled=false;
+    });
+
+    // Toast stack (stackable)
+    const toastContainer = document.getElementById('toastContainer');
+    function createToast(message,type='success'){
+      const t = document.createElement('div');
+      t.className = 'toast '+type;
+      const icon = document.createElement('div');icon.className='icon';icon.textContent = type==='success'?'✔':'⚠';
+      const text = document.createElement('div');text.textContent = message; text.style.marginLeft='4px';
+      const btn = document.createElement('button');btn.textContent='✖';btn.onclick=()=>{t.remove()};
+      t.appendChild(icon);t.appendChild(text);t.appendChild(btn);toastContainer.appendChild(t);
+      // show
+      requestAnimationFrame(()=>t.classList.add('show'));
+      // auto remove
+      setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),450)},5200);
+    }
+
+    // Hero button smooth scroll
+    document.getElementById('getStarted').addEventListener('click', ()=>{
+      smoothTo('#services');
+    });
+
+    // Scroll-triggered animations (IntersectionObserver)
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(!prefersReduced){
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('in-view');
+            // small delay support
+            const delay = parseInt(entry.target.dataset.delay || '0',10);
+            if(delay) entry.target.style.transitionDelay = (delay/1000)+'s';
+            observer.unobserve(entry.target);
+          }
+        });
+      },{threshold:0.15});
+
+      document.querySelectorAll('.animate-on-scroll').forEach(el=>observer.observe(el));
+    } else {
+      // show all immediately for reduced motion
+      document.querySelectorAll('.animate-on-scroll').forEach(el=>el.classList.add('in-view'));
+    }
+
+  </script>
+</body>
+</html>
